@@ -1,29 +1,25 @@
 package org.example;
 
-import java.util.Random;
-
-import java.util.Scanner;
-
 public class TicTacToe {
 
-    /**
-     * Entry point of the program.
-     */
     public static void main(String[] args) {
+        int slot = 7;
 
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
     /**
-     * Reads an integer slot value from the user
+     * Converts slot number to row index (0–2)
      */
-    static int getUserSlot() {
-        Scanner sc = new Scanner(System.in);
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
 
-        System.out.print("Enter slot number (1-9): ");
-        int slot = sc.nextInt();
-
-        return slot;
+    /**
+     * Converts slot number to column index (0–2)
+     */
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
