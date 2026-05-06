@@ -1,42 +1,19 @@
 package org.example;
 
 public class TicTacToe {
-
-    // 3x3 board
-    static char[][] board = new char[3][3];
-
-    /**
-     * Entry point of the program.
-     * Initializes and prints the empty board.
-     */
     public static void main(String[] args) {
-        initializeBoard();
-        printBoard();
-    }
-
-    /**
-     * Initializes the board with '-' to indicate empty cells
-     */
-    static void initializeBoard() {
+        char[][] board = new char[3][3];
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 board[row][col] = '-';
             }
         }
-    }
-
-    /**
-     * Prints the board in grid format
-     */
-    static void printBoard() {
-        System.out.println("-------------");
+        System.out.println("Empty Tic-Tac-Toe Board:");
         for (int row = 0; row < 3; row++) {
-            System.out.print("| ");
             for (int col = 0; col < 3; col++) {
-                System.out.print(board[row][col] + " | ");
+                System.out.print(board[row][col] + " ");
             }
             System.out.println();
-            System.out.println("-------------");
         }
     }
 }
