@@ -1,6 +1,8 @@
 package org.example;
 
-public class UC5 {
+package org.example;
+
+public class UC6 {
     public static void main(String[] args) {
         // Example 3x3 board initialized with '-'
         char[][] board = {
@@ -9,25 +11,25 @@ public class UC5 {
                 {'-', '-', '-'}
         };
 
-        // Example move: row=1, col=1
-        int row = 1;
-        int col = 1;
+        // Example move: row=1, col=1, symbol='X'
+        updateBoard(board, 1, 1, 'X');
 
-        if (isValidMove(board, row, col)) {
-            board[row][col] = 'X'; // Place symbol if valid
-            System.out.println("Move accepted at (" + row + "," + col + ")");
-        } else {
-            System.out.println("Invalid move at (" + row + "," + col + ")");
-        }
+        // Display updated board
+        printBoard(board);
     }
 
-    // Method to validate move
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        // Boundary check: row and col must be between 0 and 2
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
+    // Method to update the board with the given symbol
+    public static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+
+    // Utility method to print the board
+    public static void printBoard(char[][] board) {
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[r].length; c++) {
+                System.out.print(board[r][c] + " ");
+            }
+            System.out.println();
         }
-        // Cell must be empty
-        return board[row][col] == '-';
     }
 }
