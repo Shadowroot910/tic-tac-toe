@@ -5,24 +5,26 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class TicTacToe {
-
-    /**
-     * Entry point of the program.
-     */
     public static void main(String[] args) {
-
         int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        System.out.println("You selected slot: " + slot);
     }
 
-    /**
-     * Reads an integer slot value from the user
-     */
-    static int getUserSlot() {
-        Scanner sc = new Scanner(System.in);
+    // Method to read and return slot number
+    public static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
+        int slot;
 
-        System.out.print("Enter slot number (1-9): ");
-        int slot = sc.nextInt();
+        while (true) {
+            System.out.print("Enter a slot number (1-9): ");
+            slot = scanner.nextInt();
+
+            if (slot >= 1 && slot <= 9) {
+                break; // valid input
+            } else {
+                System.out.println("Invalid slot! Please enter a number between 1 and 9.");
+            }
+        }
 
         return slot;
     }
