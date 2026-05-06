@@ -3,23 +3,26 @@ package org.example;
 public class TicTacToe {
 
     public static void main(String[] args) {
-        int slot = 7;
-
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+        int slot = getUserSlot();
+        System.out.println("You selected slot: " + slot);
     }
 
-    /**
-     * Converts slot number to row index (0–2)
-     */
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
-    }
+    // Method to read and return slot number
+    public static int getUserSlot() {
+        Scanner scanner = new Scanner(System.in);
+        int slot;
 
-    /**
-     * Converts slot number to column index (0–2)
-     */
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
+        while (true) {
+            System.out.print("Enter a slot number (1-9): ");
+            slot = scanner.nextInt();
+
+            if (slot >= 1 && slot <= 9) {
+                break; // valid input
+            } else {
+                System.out.println("Invalid slot! Please enter a number between 1 and 9.");
+            }
+        }
+
+        return slot;
     }
 }
