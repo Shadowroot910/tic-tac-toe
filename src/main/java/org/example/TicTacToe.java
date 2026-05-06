@@ -2,31 +2,19 @@ package org.example;
 
 public class TicTacToe {
 
-    static char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-    };
-
     public static void main(String[] args) {
-        System.out.println(isValidMove(1, 1));
-    }
-
-    /**
-     * Checks if the move is within bounds and the cell is empty
-     */
-    static boolean isValidMove(int row, int col) {
-
-        // Check boundaries (0–2)
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
+        char[][] board = new char[3][3];
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                board[row][col] = '-';
+            }
         }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            return false;
+        System.out.println("Empty Tic-Tac-Toe Board:");
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                System.out.print(board[row][col] + " ");
+            }
+            System.out.println();
         }
-
-        return true;
     }
 }
