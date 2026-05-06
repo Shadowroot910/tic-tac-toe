@@ -1,47 +1,32 @@
 package org.example;
 
-public class UC9 {
+public class UC10 {
     public static void main(String[] args) {
-        // Example board with a winning condition for 'X'
+        // Example board completely filled with no winner
         char[][] board = {
-                {'X', 'X', 'X'},
-                {'O', '-', 'O'},
-                {'-', '-', '-'}
+                {'X', 'O', 'X'},
+                {'X', 'X', 'O'},
+                {'O', 'X', 'O'}
         };
 
-        if (checkWin(board, 'X')) {
-            System.out.println("Player X has won!");
-        } else if (checkWin(board, 'O')) {
-            System.out.println("Player O has won!");
+        if (isDraw(board)) {
+            System.out.println("It's a draw!");
         } else {
-            System.out.println("No winner yet.");
+            System.out.println("Moves still available.");
         }
     }
 
-    // Method to check if a player has won
-    public static boolean checkWin(char[][] board, char symbol) {
-        // Check rows
+    // Method to check if the game is a draw
+    public static boolean isDraw(char[][] board) {
+        // Traverse the board
         for (int r = 0; r < 3; r++) {
-            if (board[r][0] == symbol && board[r][1] == symbol && board[r][2] == symbol) {
-                return true;
+            for (int c = 0; c < 3; c++) {
+                if (board[r][c] == '-') {
+                    return false; // Found an empty cell → not a draw
+                }
             }
         }
-
-        // Check columns
-        for (int c = 0; c < 3; c++) {
-            if (board[0][c] == symbol && board[1][c] == symbol && board[2][c] == symbol) {
-                return true;
-            }
-        }
-
-        // Check diagonals
-        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) {
-            return true;
-        }
-        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) {
-            return true;
-        }
-
-        return false;
+        // No empty cells → draw
+        return true;
     }
 }
