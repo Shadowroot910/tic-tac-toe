@@ -4,51 +4,27 @@ import java.util.Random;
 
 public class TicTacToe {
 
-    static boolean isHumanTurn;
-    static char humanSymbol;
-    static char computerSymbol;
-
-    /**
-     * Entry point of the program.
-     */
     public static void main(String[] args) {
-        tossAndAssignSymbols();
-        displayTossResult();
-    }
+        Random random = new Random();
+        int tossResult = random.nextInt(2);
 
-    /**
-     * Performs a random toss and assigns symbols
-     */
-    static void tossAndAssignSymbols() {
-        Random rand = new Random();
+        String currentPlayer;
+        char player1Symbol;
+        char player2Symbol;
 
-        // 0 or 1 randomly
-        int toss = rand.nextInt(2);
-
-        if (toss == 0) {
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
+        if (tossResult == 0) {
+            currentPlayer = "Player 1";
+            player1Symbol = 'X';
+            player2Symbol = 'O';
         } else {
-            isHumanTurn = false;
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-    }
-
-    /**
-     * Displays the toss result
-     */
-    static void displayTossResult() {
-        if (isHumanTurn) {
-            System.out.println("Human won the toss!");
-            System.out.println("Human plays first.");
-        } else {
-            System.out.println("Computer won the toss!");
-            System.out.println("Computer plays first.");
+            currentPlayer = "Player 2";
+            player1Symbol = 'O';
+            player2Symbol = 'X';
         }
 
-        System.out.println("Human Symbol: " + humanSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println("Toss Result: " + tossResult);
+        System.out.println("Player 1 Symbol: " + player1Symbol);
+        System.out.println("Player 2 Symbol: " + player2Symbol);
+        System.out.println("Current Player: " + currentPlayer + " starts the game!");
     }
 }
